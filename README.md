@@ -8,7 +8,7 @@
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Fulloon1020/website-analyzer)
 
-点击上方按钮，选择 `backend/` 作为根目录，然后设置环境变量：
+点击上方按钮，然后在 Render 后台设置环境变量：
 - `DEEPSEEK_API_KEY`: 你的 DeepSeek API Key（[去申请](https://platform.deepseek.com/api_keys)）
 
 部署完成后会得到一个 URL，例如 `https://website-analyzer-api.onrender.com`。
