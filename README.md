@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 网站解读器 (Website Analyzer)
 
-## Getting Started
+输入网站 URL，AI 自动分析功能定位、目标用户、技术栈、内容结构、SEO 评估、优缺点总结。
 
-First, run the development server:
+## 技术栈
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **前端**: React + TypeScript + Vite + Ant Design
+- **后端**: Python FastAPI + httpx + BeautifulSoup
+- **AI**: DeepSeek API (兼容 OpenAI SDK)
+- **通信**: SSE (Server-Sent Events) 流式输出
+
+## 项目结构
+
+```
+├── frontend/          # React 前端
+│   ├── src/
+│   │   ├── App.tsx    # 主界面组件
+│   │   └── App.css    # 样式
+│   ├── vite.config.ts
+│   └── package.json
+├── backend/           # Python 后端
+│   ├── main.py        # FastAPI 应用 (抓取 + AI分析 + SSE)
+│   ├── requirements.txt
+│   └── .env.example   # API 配置模板
+└── README.md
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 快速开始
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 0. 前置要求
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Node.js 18+
+- Python 3.10+
+- DeepSeek API Key（[去申请](https://platform.deepseek.com/api_keys)）
 
-## Learn More
+### 1. 配置 API Key
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+cd backend
+cp .env.example .env
+# 编辑 .env，填入你的 DEEPSEEK_API_KEY
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 2. 启动后端
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+cd backend
+pip install -r requirements.txt
+uvicorn main:app --host 0.0.0.0 --port 8000
+```
 
-## Deploy on Vercel
+### 3. 启动前端
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 4. 打开浏览器
+
+访问 http://localhost:5173
+
+## 使用说明
+
+1. 在输入框粘贴要分析的网站 URL
+2. 点击「分析」按钮
+3. 等待后端抓取内容并调用 AI 分析
+4. 分析结果实时流式展示在页面上
+
+## 功能
+
+- 网页内容智能抓取（过滤无关元素）
+- AI 全面分析：功能定位、目标用户、技术栈推测、内容结构、SEO、优缺点
+- 流式输出，结果逐字实时展示
+- 友好的错误提示

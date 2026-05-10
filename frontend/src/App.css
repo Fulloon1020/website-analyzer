@@ -1,0 +1,125 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: #f0f2f5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.app-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.app-title {
+  margin-bottom: 8px !important;
+  background: linear-gradient(135deg, #1677ff, #722ed1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.app-subtitle {
+  font-size: 16px;
+}
+
+.input-card {
+  margin-bottom: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.progress-card {
+  margin-bottom: 24px;
+  border-radius: 12px;
+}
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 12px 16px;
+  background: #f6f8fa;
+  border-radius: 8px;
+}
+
+.status-text {
+  flex: 1;
+  font-size: 14px;
+  color: #666;
+}
+
+.streaming-box {
+  margin-top: 16px;
+  padding: 16px;
+  background: #1e1e1e;
+  border-radius: 8px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.streaming-content {
+  margin: 0;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+  color: #d4d4d4;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.raw-output {
+  margin: 0;
+  font-size: 13px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.result-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.result-card {
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.result-text {
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 0 !important;
+}
+
+.summary-card {
+  background: linear-gradient(135deg, #f6ffed 0%, #e6fffb 100%);
+}
+
+.app-footer {
+  text-align: center;
+  margin-top: 48px;
+  padding: 20px 0;
+}
+
+@media (max-width: 576px) {
+  .app-container {
+    padding: 20px 12px;
+  }
+
+  .app-title {
+    font-size: 24px !important;
+  }
+
+  .streaming-box {
+    max-height: 300px;
+  }
+}

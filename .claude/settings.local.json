@@ -1,9 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(npm --version)",
-      "Read(//f/claude project/**)",
-      "Bash(npx create-next-app@latest 00website --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm)"
-    ]
-  }
-}
