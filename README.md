@@ -2,6 +2,29 @@
 
 输入网站 URL，AI 自动分析功能定位、目标用户、技术栈、内容结构、SEO 评估、优缺点总结。
 
+## 一键部署
+
+### 后端 (Render)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Fulloon1020/website-analyzer)
+
+点击上方按钮，选择 `backend/` 作为根目录，然后设置环境变量：
+- `DEEPSEEK_API_KEY`: 你的 DeepSeek API Key（[去申请](https://platform.deepseek.com/api_keys)）
+
+部署完成后会得到一个 URL，例如 `https://website-analyzer-api.onrender.com`。
+
+### 前端 (Vercel)
+
+[![Deploy to Vercel](https://vercel.com/button)](https://vercel.com/import/git?url=https://github.com/Fulloon1020/website-analyzer)
+
+点击上方按钮导入仓库，配置：
+- **Root Directory**: `frontend`
+- **Environment Variables**: 添加 `VITE_API_BASE_URL`，值为后端 URL（如 `https://website-analyzer-api.onrender.com`）
+
+部署完成后即可在线使用。
+
+---
+
 ## 技术栈
 
 - **前端**: React + TypeScript + Vite + Ant Design
@@ -25,7 +48,7 @@
 └── README.md
 ```
 
-## 快速开始
+## 本地开发
 
 ### 0. 前置要求
 

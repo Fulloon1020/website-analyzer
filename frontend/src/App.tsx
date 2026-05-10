@@ -36,6 +36,8 @@ import './App.css'
 const { Title, Text, Paragraph } = Typography
 const { TextArea } = Input
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
+
 interface AnalysisResult {
   function: string
   targetUsers: string
@@ -93,7 +95,7 @@ export default function App() {
     abortRef.current = controller
 
     try {
-      const resp = await fetch('/api/analyze', {
+      const resp = await fetch(`${API_BASE}/api/analyze`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url: url.trim() }),

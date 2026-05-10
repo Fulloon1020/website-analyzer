@@ -14,9 +14,12 @@ load_dotenv()
 
 app = FastAPI(title="Website Analyzer API")
 
+# CORS: 支持本地开发和生产环境
+# 可通过 CORS_ORIGINS 环境变量配置（逗号分隔），默认允许所有来源
+_cors_origins = os.getenv("CORS_ORIGINS", "*")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:3000"],
+    allow_origins=_cors_origins.split(",") if _cors_origins != "*" else ["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
